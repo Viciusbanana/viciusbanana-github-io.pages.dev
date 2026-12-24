@@ -21,29 +21,31 @@ Desarrollado desde cero sin frameworks pesados, separando el código fuente legi
 
 | Archivo / Ruta | Rol | Descripción |
 | :--- | :--- | :--- |
-| `index.html` | **Estructura** | Semántica HTML5, carga de Three.js, sanitización con `DOMPurify` y metaetiquetas anti-indexación. |
-| `styles.css` | **Diseño** | Interfaz *liquid-glass*, diseño responsive y transiciones visuales. |
-| `app.js` | **Motor 3D & Lógica** | Escena WebGL en Three.js, físicas interactivas, cambios dinámicos de paleta y renderizado seguro. |
-| `cv.pdf` | **Currículum** | Documento descargable integrado en la interfaz. |
-| `robots.txt` | **Control de Bots** | Bloqueo explícito de rastreadores oficiales de modelos de IA. |
-| `_headers` | **Cabeceras HTTP** | Directivas de servidor aplicadas en el borde de Cloudflare (`X-Robots-Tag`). |
-| `.github/workflows/deploy.yml` | **Automatización** | Pipeline CI/CD que minifica, ofusca y despliega cada cambio. |
+| `index.html` | **Estructura** | HTML5 semántico, Three.js, `DOMPurify` y meta anti-IA. |
+| `styles.css` | **Diseño** | Interfaz *liquid-glass*, responsive y transiciones GPU. |
+| `app.js` | **Motor 3D** | Escena WebGL, físicas, paletas dinámicas y visor seguro. |
+| `cv.pdf` | **Currículum** | Documento PDF integrado en vista previa amplia. |
+| `robots.txt` | **Control Bots** | Bloqueo explícito de rastreadores de modelos de IA. |
+| `_headers` | **Cabeceras** | Directivas HTTP en Cloudflare (`X-Robots-Tag`). |
+| `deploy.yml` | **CI/CD** | Pipeline que minifica, ofusca y despliega cada push. |
 
 ---
 
 ## Flujo de Seguridad, Ofuscación y Despliegue
 
 ```text
-  [ Rama privada: main ] ──(git push)──▶ [ GitHub Actions (CI) ]
-                                                  │
-                  ┌───────────────────────────────┼───────────────────────────────┐
-                  ▼                               ▼                               ▼
-       HTML & CSS Minificados          JS Ofuscado (Base64/Flow)       robots.txt + _headers
-                  │                               │                               │
-                  └───────────────────────────────┼───────────────────────────────┘
-                                                  ▼
-                                      [ Rama pública: gh-pages ]
-                                                  │
-                                       (Despliegue automático)
-                                                  ▼
-                              [ Cloudflare Pages (*.pages.dev) ]
+  [ Rama privada: main ]
+            │
+            ▼ (git push)
+  [ GitHub Actions (CI) ]
+            │
+            ├── HTML & CSS minificados
+            ├── JS ofuscado (Base64 / Flow)
+            └── robots.txt + _headers
+            │
+            ▼ (build)
+  [ Rama pública: gh-pages ]
+            │
+            ▼ (deploy automático)
+  [ Cloudflare Pages (*.pages.dev) ]
+```
