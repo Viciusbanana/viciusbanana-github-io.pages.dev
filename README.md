@@ -21,12 +21,15 @@ Desarrollado desde cero sin frameworks pesados, separando el código fuente legi
 
 | Archivo / Ruta | Rol | Descripción |
 | :--- | :--- | :--- |
-| `index.html` | **Estructura** | HTML5 semántico, Three.js, `DOMPurify` y meta anti-IA. |
+| `index.html` | **Estructura** | HTML5 semántico, metadatos para compartir y meta anti-IA. |
 | `styles.css` | **Diseño** | Interfaz *liquid-glass*, responsive y transiciones GPU. |
-| `app.js` | **Motor 3D** | Escena WebGL, físicas, paletas dinámicas y visor seguro. |
+| `app.js` | **Interfaz** | Ventanas, buscador, repositorios de GitHub, paletas y gestos táctiles. |
+| `scene.js` | **Motor 3D** | Escena WebGL y físicas. Se carga después de la interfaz. |
+| `vendor/`, `fonts/` | **Dependencias** | Three.js, marked, DOMPurify y fuentes con versión fija, sin CDN. |
+| `cv-preview.webp` | **CV en móvil** | Imagen del PDF. El pipeline la regenera en cada push. |
 | `cv.pdf` | **Currículum** | Documento PDF integrado en vista previa amplia. |
-| `robots.txt` | **Control Bots** | Bloqueo explícito de rastreadores de modelos de IA. |
-| `_headers` | **Cabeceras** | Directivas HTTP en Cloudflare (`X-Robots-Tag`). |
+| `robots.txt`, `sitemap.xml` | **Buscadores** | Abiertos a Google; rastreadores de modelos de IA bloqueados. |
+| `_headers` | **Cabeceras** | Directivas HTTP en Cloudflare (`X-Robots-Tag`, CSP y caché). |
 | `deploy.yml` | **CI/CD** | Pipeline que minifica, ofusca y despliega cada push. |
 
 ---
